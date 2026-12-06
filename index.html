@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你未来的人生上限有多高?| 趣味测试</title>
+<style>
+:root{
+  --bg1:#12121f; --bg2:#1c2038; --bg3:#262043;
+  --gold:#e4c989; --gold-deep:#c9a86a; --gold-dim:rgba(228,201,137,.32);
+  --ink:#f2ead8; --ink-dim:rgba(242,234,216,.62); --ink-faint:rgba(242,234,216,.4);
+  --card:rgba(255,255,255,.055); --card-line:rgba(228,201,137,.22);
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%) fixed;
+  overflow-x:hidden;
+}
+/* 星空底纹 */
+.stars,.stars2{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars{box-shadow:28vw 12vh 0 1px rgba(255,255,255,.5),61vw 8vh 0 1px rgba(255,255,255,.35),
+ 82vw 21vh 0 1.5px rgba(228,201,137,.55),12vw 33vh 0 1px rgba(255,255,255,.3),
+ 71vw 44vh 0 1.5px rgba(255,255,255,.4),91vw 60vh 0 1px rgba(228,201,137,.4),
+ 8vw 72vh 0 1px rgba(255,255,255,.35),38vw 66vh 0 1.5px rgba(255,255,255,.3),
+ 55vw 86vh 0 1px rgba(228,201,137,.45),94vw 90vh 0 1px rgba(255,255,255,.3)}
+.stars2{box-shadow:44vw 18vh 0 2px rgba(228,201,137,.6),17vw 51vh 0 2px rgba(255,255,255,.5),
+ 66vw 33vh 0 2px rgba(228,201,137,.5),87vw 76vh 0 2px rgba(255,255,255,.45),
+ 30vw 91vh 0 2px rgba(228,201,137,.55),5vw 15vh 0 2px rgba(255,255,255,.4);
+ animation:tw 3.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+
+#app{position:relative;z-index:1;max-width:470px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;padding:0 22px}
+@media(min-width:540px){
+  #app{box-shadow:0 0 0 1px rgba(228,201,137,.12),0 30px 80px rgba(0,0,0,.55);
+    background:rgba(10,10,22,.35);backdrop-filter:blur(6px)}
+}
+.screen{display:none;flex:1;flex-direction:column;padding:34px 0 30px}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- 首页 ---------- */
+#scr-home{justify-content:center;text-align:center}
+.badge{display:inline-block;margin:0 auto 26px;padding:8px 20px;border:1px solid var(--gold-dim);
+  border-radius:999px;font-size:12px;letter-spacing:.35em;color:var(--gold)}
+h1.title{font-family:var(--serif);font-size:34px;line-height:1.5;font-weight:700;margin-bottom:8px}
+h1.title .em{color:var(--gold);font-size:44px}
+.sub{font-size:14px;color:var(--ink-dim);letter-spacing:.15em;margin-bottom:40px}
+.rune{font-size:13px;color:var(--ink-faint);letter-spacing:.6em;margin-bottom:30px}
+#btn-start{margin:0 auto;display:block;padding:16px 58px;border:none;border-radius:999px;
+  font-size:17px;letter-spacing:.3em;font-weight:700;color:#2a2416;cursor:pointer;
+  background:linear-gradient(135deg,#f3dfae,var(--gold) 45%,var(--gold-deep));
+  box-shadow:0 10px 30px rgba(201,168,106,.35);transition:transform .25s,box-shadow .25s}
+#btn-start:active{transform:scale(.96);box-shadow:0 4px 14px rgba(201,168,106,.3)}
+.rule{margin-top:34px;font-size:12px;color:var(--ink-faint);line-height:2}
+.legal{margin-top:auto;padding-top:26px;font-size:11px;color:var(--ink-faint);letter-spacing:.12em;text-align:center}
+
+/* ---------- 答题 ---------- */
+#scr-quiz{justify-content:flex-start}
+.qtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.qcount{font-size:13px;color:var(--ink-dim);letter-spacing:.1em}
+.qcount b{font-family:var(--serif);font-size:22px;color:var(--gold);font-weight:700}
+.qhint{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.track{height:3px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:30px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold));
+  transition:width .4s cubic-bezier(.22,.9,.36,1)}
+.qwrap{transition:opacity .3s,transform .3s}
+.qwrap.out{opacity:0;transform:translateX(-18px)}
+.qcard{margin-bottom:26px;padding:26px 24px;background:var(--card);border:1px solid var(--card-line);
+  border-radius:18px}
+.qtag{font-size:11px;color:var(--gold);letter-spacing:.3em;margin-bottom:12px}
+.qtext{font-size:18px;line-height:1.75;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{position:relative;padding:15px 18px 15px 20px;border:1px solid rgba(255,255,255,.13);
+  border-radius:14px;background:rgba(255,255,255,.03);font-size:14.5px;line-height:1.6;
+  color:var(--ink-dim);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s;
+  user-select:none}
+.opt:active{transform:scale(.985)}
+.opt .key{display:inline-block;width:22px;margin-right:6px;font-family:var(--serif);
+  color:var(--gold);font-weight:700}
+.opt.picked{border-color:var(--gold);background:rgba(228,201,137,.1);color:var(--ink)}
+.opt.picked:before{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;
+  border-radius:50%;background:var(--gold);transform:translateY(-50%)}
+.qnav{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center}
+#btn-prev{padding:11px 26px;border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  background:none;color:var(--ink-dim);font-size:13px;letter-spacing:.15em;cursor:pointer;
+  transition:opacity .2s}
+#btn-prev:disabled{opacity:.25;cursor:default}
+.qnav .fill{width:96px}
+
+/* ---------- 结果 ---------- */
+#scr-result{padding-top:26px}
+#rcard{position:relative;margin:6px 2px 0;padding:34px 26px 30px;border-radius:22px;
+  border:1px solid var(--gold-dim);background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  text-align:center}
+#rcard:before,#rcard:after{content:"✦";position:absolute;color:var(--gold);font-size:13px;opacity:.85}
+#rcard:before{top:12px;left:16px}
+#rcard:after{bottom:12px;right:16px}
+.rlabel{font-size:11px;letter-spacing:.45em;color:var(--ink-dim);margin-bottom:6px}
+.rscore{font-family:var(--serif);font-size:78px;font-weight:700;color:var(--gold);line-height:1.1}
+.rscore i{font-style:normal;font-size:20px;color:var(--ink-faint);letter-spacing:.1em}
+.rband{font-size:12px;color:var(--gold);letter-spacing:.2em;margin-bottom:24px}
+.rtitle{font-family:var(--serif);font-size:27px;font-weight:700;margin-bottom:6px}
+.rpersona{font-size:13px;color:var(--ink-dim);letter-spacing:.12em;margin-bottom:20px}
+.rdivi{height:1px;margin:0 6px 22px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.rprophecy{font-size:14px;line-height:2;color:var(--ink-dim);text-align:left;margin-bottom:22px}
+.rsect{text-align:left;margin-bottom:18px}
+.rsect h4{font-size:12px;color:var(--gold);letter-spacing:.25em;margin-bottom:10px;font-weight:600}
+.bars{display:flex;flex-direction:column;gap:10px}
+.brow{display:flex;align-items:center;gap:10px}
+.bname{width:104px;font-size:12px;color:var(--ink-dim);flex:none}
+.bname span{display:block;font-size:10px;color:var(--ink-faint)}
+.btrack{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bfill{display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold));transition:width .9s cubic-bezier(.22,.9,.3,1)}
+.bval{width:26px;text-align:right;font-size:11px;color:var(--gold);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border:1px solid var(--card-line);border-radius:999px;font-size:12px;color:var(--ink-dim)}
+.tips{text-align:left}
+.tips li{list-style:none;font-size:13px;line-height:1.8;color:var(--ink-dim);margin-bottom:9px;
+  padding-left:18px;position:relative}
+.tips li:before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:10px;top:4px}
+.rnote{font-size:11px;color:var(--ink-faint);text-align:left;margin:4px 2px 0}
+#btn-again{margin:26px auto 0;display:block;padding:14px 52px;border-radius:999px;border:1px solid var(--gold-dim);
+  background:none;color:var(--gold);font-size:14px;letter-spacing:.3em;cursor:pointer;transition:background .25s}
+#btn-again:active{background:rgba(228,201,137,.12)}
+.rfoot{margin-top:20px;font-size:11px;color:var(--ink-faint);letter-spacing:.18em;text-align:center}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="stars2"></div>
+<div id="app">
+
+  <!-- 首页 -->
+  <section class="screen active" id="scr-home">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <span class="badge">趣味测试 · 30 题</span>
+      <h1 class="title">你未来的<br><span class="em">人生上限</span>有多高?</h1>
+      <p class="sub">3 分钟 · 测出你的隐藏配置</p>
+      <p class="rune">✦ &nbsp;行 动 · 学 习 · 韧 性 · 连 接 · 远 见&nbsp; ✦</p>
+      <button id="btn-start">开始测试</button>
+      <p class="rule">凭第一直觉选,别想太久<br>答案没有好坏,只有"更像你"</p>
+    </div>
+    <p class="legal">本测试仅供娱乐 · 周小花的店 出品</p>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="scr-quiz">
+    <div class="qtop">
+      <span class="qcount"><b id="qnow">1</b> / 30</span>
+      <span class="qhint">选最像你的那个</span>
+    </div>
+    <div class="track"><div id="bar"></div></div>
+    <div class="qwrap" id="qwrap">
+      <div class="qcard">
+        <p class="qtag" id="qtag">QUESTION 01</p>
+        <p class="qtext" id="qtext"></p>
+      </div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="qnav">
+      <button id="btn-prev">← 上一题</button>
+      <span class="fill"></span>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="scr-result">
+    <div id="rcard">
+      <p class="rlabel">未来人生上限指数</p>
+      <p class="rscore"><span id="score">0</span><i> / 100</i></p>
+      <p class="rband" id="band"></p>
+      <p class="rtitle" id="rtitle"></p>
+      <p class="rpersona" id="rpersona"></p>
+      <div class="rdivi"></div>
+      <p class="rprophecy" id="rprophecy"></p>
+      <div class="rsect">
+        <h4>你的五维配置</h4>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="rsect">
+        <h4>上限最容易被拉开的领域</h4>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="rsect">
+        <h4>给你的开挂建议</h4>
+        <ul class="tips" id="tips"></ul>
+      </div>
+      <p class="rnote" id="rnote"></p>
+    </div>
+    <button id="btn-again">重新测一次</button>
+    <p class="rfoot">趣味测试 · 仅供娱乐 · 周小花的店</p>
+  </section>
+</div>
+
+<script>
+/* ================== 数据 ================== */
+/* 维度:0 行动力 D / 1 学习力 G / 2 韧性 R / 3 影响力 I / 4 目标感 V */
+var DIMS=[
+  {n:"行动力",s:"动手速度",k:"D"},
+  {n:"学习力",s:"升级速度",k:"G"},
+  {n:"韧性",s:"抗压底盘",k:"R"},
+  {n:"影响力",s:"借力天赋",k:"I"},
+  {n:"目标感",s:"看得多远",k:"V"}
+];
+/*QUESTIONS-START*/
+var QUESTIONS=[
+ {q:"深夜刷到一条“三个月改变人生”的视频,接下来48小时你会?",o:[
+  {t:"关掉手机睡觉,明早按它说的开干",d:0,v:4},
+  {t:"把视频里的方法研究明白,再决定值不值得做",d:1,v:3},
+  {t:"先收藏,等最近这阵忙完再说",d:2,v:2},
+  {t:"转发给朋友“一起呀?”,然后没有然后",d:3,v:1}]},
+ {q:"如果人生能加一个“外挂技能”,你最想要?",o:[
+  {t:"一键学会——任何技能看一遍就会",d:1,v:3},
+  {t:"减少内耗——天塌下来也睡得着",d:2,v:2},
+  {t:"隐形社交——需要时才上线,平时隐身",d:3,v:1},
+  {t:"看见未来——能预判每个选择的长期结果",d:4,v:4}]},
+ {q:"你理想中“上限被拉开”的那一刻,更像?",o:[
+  {t:"站在山顶复盘:每一步都走对了",d:2,v:2},
+  {t:"台下全是人为你鼓掌,虽然你只想回家躺着",d:3,v:1},
+  {t:"一声令下全员开动,你冲在最前面",d:0,v:3},
+  {t:"眺望来路:每一步都踩在自己画的地图上",d:4,v:4}]},
+ {q:"朋友说你最让人羡慕的一点是?",o:[
+  {t:"想得远,从不为眼前的小事慌",d:4,v:4},
+  {t:"想到就干,活得痛快",d:0,v:3},
+  {t:"学什么都快,像个杂家",d:1,v:2},
+  {t:"独来独往,但意外地靠得住",d:3,v:1}]},
+ {q:"你的备忘录/收藏夹里,最多的是?",o:[
+  {t:"各种目标和计划,五年规划都写过",d:4,v:4},
+  {t:"“明天必须做”的清单,密密麻麻",d:0,v:3},
+  {t:"教程、书单、课程,囤了但没打开",d:1,v:2},
+  {t:"情绪语录,崩溃时翻出来看",d:2,v:1}]},
+ {q:"群里@全体成员布置任务,你的第一反应?",o:[
+  {t:"第一个交,卷但嘴上不承认",d:0,v:3},
+  {t:"先看别人怎么做,学一版再动",d:1,v:2},
+  {t:"心里咯噔一下,默默焦虑到截止前夜",d:2,v:1},
+  {t:"张罗大家分工,顺便把气氛搞起来",d:3,v:4}]},
+ {q:"你更想拥有哪种超能力?",o:[
+  {t:"一开口,所有人都会认真听",d:3,v:4},
+  {t:"永远知道下一步该往哪走",d:4,v:3},
+  {t:"24小时不睡觉还能过目不忘",d:1,v:2},
+  {t:"情绪稳定到近乎无情",d:2,v:1}]},
+ {q:"你的社交风格更接近?",o:[
+  {t:"行走的气氛组,到哪都能认识新朋友",d:3,v:4},
+  {t:"只深交几个同频的人,但聊未来很有共识",d:4,v:3},
+  {t:"人狠话不多,答应的事一定办成",d:0,v:2},
+  {t:"能不社交就不社交,充电靠独处",d:2,v:1}]},
+ {q:"你做过的“最出格”的决定更接近?",o:[
+  {t:"说走就走,还拉了一群人一起",d:3,v:4},
+  {t:"为一个长远目标,放弃过眼前的好处",d:4,v:3},
+  {t:"三分钟做的决定,居然干成了",d:0,v:2},
+  {t:"太多了,每个阶段都在推翻自己",d:1,v:1}]},
+ {q:"被当众批评/否定之后,你通常会?",o:[
+  {t:"当场稳住,回去该干嘛干嘛,还会复盘",d:2,v:4},
+  {t:"当场怼回去,或直接用结果说话",d:0,v:2},
+  {t:"表面点头,内心大受打击,记很久",d:1,v:1},
+  {t:"不解释,把这事写进“等我成功”清单",d:4,v:3}]},
+ {q:"你手机屏幕使用时间最长的是?",o:[
+  {t:"聊天软件,同时回好几个群",d:3,v:3},
+  {t:"备忘录/日记,写写画画消化情绪",d:2,v:4},
+  {t:"待办/效率App,恨不得精确到分钟",d:0,v:2},
+  {t:"知识区视频,收藏的比看的多",d:1,v:1}]},
+ {q:"给过去一年的自己打分,你的打分依据是?",o:[
+  {t:"心态稳了多少,扛过了多少破事",d:2,v:4},
+  {t:"认识了多少有意思的人",d:3,v:3},
+  {t:"离那个大目标近了多少",d:4,v:2},
+  {t:"好像没学会什么新东西(扎心)",d:1,v:1}]},
+ {q:"搞砸一件重要的事之后,你的重启能力?",o:[
+  {t:"允许自己难受一晚,第二天照常满血",d:2,v:4},
+  {t:"找朋友吐槽一顿,聊完就好了",d:3,v:3},
+  {t:"复盘哪步错了,改路线再来",d:4,v:2},
+  {t:"一蹶不振好几天,需要有人拉",d:0,v:1}]},
+ {q:"到了新环境(新学校/新工作/新城市),你一般?",o:[
+  {t:"兴奋大于紧张,到处搜信息快速上手",d:1,v:4},
+  {t:"一周内混熟,饭搭子已就位",d:3,v:3},
+  {t:"先观察,判断这里有没有自己的机会",d:4,v:2},
+  {t:"头一个月是透明人,慢慢才打开",d:0,v:1}]},
+ {q:"你的学习方式更像?",o:[
+  {t:"什么火学什么,跨界乱窜但都能串起来",d:1,v:4},
+  {t:"认定一门就死磕,慢但扎实",d:2,v:3},
+  {t:"只学对目标有用的,极其功利",d:4,v:2},
+  {t:"收藏=学会,买课=上完",d:0,v:1}]},
+ {q:"看待“失败”,你的态度更接近?",o:[
+  {t:"又排除了一条走不通的路,血赚",d:1,v:4},
+  {t:"难受是真的,扛过去也是真的",d:2,v:3},
+  {t:"找人复盘,聊着聊着就释怀了",d:3,v:2},
+  {t:"一失败就想换方向,怕重复踩坑",d:0,v:1}]},
+ {q:"你更想成为哪种“狠人”?",o:[
+  {t:"十年如一日迭代自己,版本号比谁都高",d:1,v:4},
+  {t:"天塌了也能微笑着把事做完",d:2,v:3},
+  {t:"到哪都有人愿意帮Ta说话",d:3,v:2},
+  {t:"从不立flag,过好今天就很满足",d:4,v:1}]},
+ {q:"突然多出一个月空白时间,你会?",o:[
+  {t:"直接开干拖了很久的那件事",d:0,v:4},
+  {t:"组局!旅行聚餐见人,把日程填满",d:3,v:2},
+  {t:"睡到自然醒,以后的事以后想",d:4,v:1},
+  {t:"先把作息和情绪理顺,再谈别的",d:2,v:3}]},
+ {q:"你更容易被哪种人吸引(朋友/伙伴)?",o:[
+  {t:"行动派,聊完就想跟着干点什么",d:0,v:4},
+  {t:"跟Ta聊天总能学到东西",d:1,v:3},
+  {t:"热场王,有Ta在就不会冷",d:3,v:2},
+  {t:"随缘,相处舒服就行",d:4,v:1}]},
+ {q:"手机里你最舍不得删的是?",o:[
+  {t:"“已完成”的打卡记录,越看越爽",d:0,v:4},
+  {t:"各种笔记,那是我的第二大脑",d:1,v:3},
+  {t:"一段难熬日子的日记,提醒自己扛过来了",d:2,v:2},
+  {t:"表情包,未来是什么?先笑完这个",d:4,v:1}]},
+ {q:"机会突然降临(内推/新项目/心动嘉宾),你的默认模式?",o:[
+  {t:"先答应再想怎么做,边跑边调整",d:0,v:4},
+  {t:"快速评估值不值得,划算就全力上",d:1,v:3},
+  {t:"会怕,但更怕遗憾,咬牙上",d:2,v:2},
+  {t:"等对方再推一次,我就当没看见",d:3,v:1}]},
+ {q:"十年后的同学会,你最想成为谁?",o:[
+  {t:"聊什么都接得住、还在不断升级的那个人",d:1,v:3},
+  {t:"走过最难的日子、越来越好的那个人",d:2,v:2},
+  {t:"安安静静,但把日子过得很自在的人",d:3,v:1},
+  {t:"“早就说过要做,真的做到了”的那个人",d:4,v:4}]},
+ {q:"如果人生是一款游戏,你现在的进度条感觉是?",o:[
+  {t:"被Boss虐了几次,但离通关越来越近",d:2,v:2},
+  {t:"单机玩家,自己玩自己的",d:3,v:1},
+  {t:"主线清晰,正在攒关键装备",d:4,v:4},
+  {t:"一路狂奔,偶尔撞墙但很爽",d:0,v:3}]},
+ {q:"你觉得“人生上限”更多取决于?",o:[
+  {t:"一开始就想清楚了要去哪",d:4,v:4},
+  {t:"敢不敢在关键时刻把自己扔出去",d:0,v:3},
+  {t:"学得多快、迭代得多狠",d:1,v:2},
+  {t:"运气和遇到的人(但你不想承认)",d:3,v:1}]},
+ {q:"哪句话你最想发给过去的自己?",o:[
+  {t:"方向错了,停下就是进步",d:4,v:4},
+  {t:"先完成,再完美",d:0,v:3},
+  {t:"慢慢来,比较快",d:1,v:2},
+  {t:"摆就摆吧,人生是旷野",d:2,v:1}]},
+ {q:"你的能量来源是?",o:[
+  {t:"人!和一群人待在一起就充电",d:3,v:4},
+  {t:"把事情做完的那一声“爽”",d:0,v:3},
+  {t:"想通一个道理的瞬间",d:1,v:2},
+  {t:"没有能量,只想躺平充电",d:2,v:1}]},
+ {q:"你觉得自己最“天赋异禀”的一点是?",o:[
+  {t:"天生让人信任,第一次见面就聊得开",d:3,v:4},
+  {t:"直觉准,大事上没选错过几次",d:4,v:3},
+  {t:"上手快,什么东西摸两天就会",d:1,v:2},
+  {t:"心大,事过去了就不记仇",d:2,v:1}]},
+ {q:"深夜emo时,你通常怎么收场?",o:[
+  {t:"给朋友发消息,聊着聊着笑出声",d:3,v:4},
+  {t:"写下来,问自己“这影响十年后的我吗”",d:4,v:3},
+  {t:"把明天要做的事列好,焦虑变成清单",d:0,v:2},
+  {t:"刷手机刷到没电,情绪跟着电量一起没",d:2,v:1}]},
+ {q:"如果现在要开一个账号/小生意,你会先做什么?",o:[
+  {t:"把好友列表盘一遍,先从熟人开始",d:3,v:4},
+  {t:"先想清楚三年后它该长什么样",d:4,v:3},
+  {t:"先干起来,做一版再说",d:0,v:2},
+  {t:"先报三门课,学完再说(然后没有然后)",d:1,v:1}]},
+ {q:"30年后回头看今天,你希望记住的是?",o:[
+  {t:"那些想哭的日子,都变成了下酒菜",d:2,v:4},
+  {t:"我很早就知道要什么,然后真的做到了",d:4,v:3},
+  {t:"说干就干的每个瞬间,代价都值了",d:0,v:2},
+  {t:"我一直在变成更厉害的版本",d:1,v:1}]}
+];
+/*QUESTIONS-END*/
+
+/* 五种结果(按最高维度) */
+var RESULTS={
+ 0:{title:"无限行动派",persona:"想到就干 · 人生没有“改天”",
+    prophecy:"你的上限不是“想”出来的,是“做”出来的。别人还在列计划,你已经交了第三版作业。你的人生上限,取决于你敢把自己扔进多大的场子——场子越大,你越兴奋。",
+    fields:["短周期的硬仗","从0到1的新项目","拼手速和抢跑的事"],
+    tips:["给冲动加一个48小时冷静期,省钱又避坑","把“坚持”外包给日历和打卡,别外包给意志力","找一个比你稳半拍的人搭档,TA能接住你的尾巴"],
+    note:"你最大的风险从来不是懒,是用力过猛。"},
+ 1:{title:"终身成长体",persona:"版本号永远在升级",
+    prophecy:"你的上限=学习速度×复利时间。别人在吃老本,你在攒新技能包。十年后真正拉开差距的,就是你现在偷偷下的那些笨功夫——它们都在暗中标注了价格,终有一天会替你付清。",
+    fields:["变化快的行业","复合型岗位","需要跨界整合的事"],
+    tips:["每学一个新东西,逼自己输出一次","别囤课,学完一个再买下一个","把“我会什么”写成清单,每季度更新一次"],
+    note:"收藏≠学会,输入再多也要交作业。"},
+ 2:{title:"大器晚成体",persona:"打不倒 · 也催不垮",
+    prophecy:"你的上限是“熬”出来的那种高。人生是一场比谁留在场上的游戏,而你恰好最会留在场上。别人三十岁熄火,你四十岁才刚开始发力——后半场才是你的主场。",
+    fields:["长周期的事","高压环境","需要深耕的领域"],
+    tips:["给自己设“最低完成线”,再烂的日子也不停更","把大目标切成小到不可能失败的块","允许自己难受一晚,但别难受一季"],
+    note:"你不怕慢,就怕停——所以永远别真的停。"},
+ 3:{title:"天选连接者",persona:"人气即生产力",
+    prophecy:"你的上限,由“你能调动多少人”决定。别人单打独斗,你自带队伍。贵人运不是玄学,是你的性格在持续种因——你的上限,约等于你身边人的高度之和。",
+    fields:["要露脸的事","资源整合","需要信任感的生意"],
+    tips:["把认识的人按“能一起做事”分个类","每月主动约一个人吃饭,不带目的","学会拒绝:人缘好≠什么都接"],
+    note:"别把“被喜欢”当成唯一的KPI。"},
+ 4:{title:"终局思考者",persona:"十年后的事 · 今天就在想",
+    prophecy:"你的上限取决于“你想得多远”。大多数人被眼前的事推着走,而你在下一盘很长的棋。上限对别人是天花板,对你只是里程碑——记得偶尔抬头看看,你已经到了别人以为的顶。",
+    fields:["长期主义的事","需要战略的赛道","有复利的领域"],
+    tips:["把大目标拆成“今天能做的一小步”","每季度问自己:这件事三年后还重要吗","留10%的时间给计划外的机会"],
+    note:"想太远容易踩空脚下,记得低头看路。"}
+};
+var BANDS=[
+  [92,"顶配开局 · 天花板在你头顶再往上"],
+  [80,"高潜力选手 · 上限比你以为的更高"],
+  [65,"蓄力中 · 火苗已经点着了"],
+  [0,"潜力股 · 上限这东西,越玩越高"]
+];
+
+/* ================== 逻辑 ================== */
+var idx=0, answers=new Array(QUESTIONS.length).fill(-1);
+var $=function(id){return document.getElementById(id)};
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+/* 屏幕上的选项顺序按题号轮换,避免“最强的总在A” */
+function orderOf(i){
+  var off=i%4, arr=[];
+  for(var j=0;j<4;j++)arr.push((off+j)%4);
+  return arr;
+}
+function renderQ(){
+  var Q=QUESTIONS[idx];
+  $("qnow").textContent=idx+1;
+  $("qtag").textContent="QUESTION "+String(idx+1).padStart(2,"0");
+  $("qtext").textContent=Q.q;
+  $("bar").style.width=(idx/QUESTIONS.length*100)+"%";
+  var box=$("opts");box.innerHTML="";
+  orderOf(idx).forEach(function(k){
+    var o=Q.o[k], el=document.createElement("div");
+    el.className="opt"+(answers[idx]===k?" picked":"");
+    el.innerHTML='<span class="key">'+"ABCD"[k]+'</span>'+o.t;
+    el.onclick=function(){pick(k,el)};
+    box.appendChild(el);
+  });
+  $("btn-prev").disabled=idx===0;
+}
+var pendingTimer=null;
+function pick(k,el){
+  if(answers[idx]===k)return;
+  answers[idx]=k;
+  document.querySelectorAll(".opt").forEach(function(o){o.classList.remove("picked")});
+  el.classList.add("picked");
+  /* 防连点双跳:重新计时 */
+  if(pendingTimer)clearTimeout(pendingTimer);
+  pendingTimer=setTimeout(function(){
+    pendingTimer=null;
+    if(idx<QUESTIONS.length-1){go(idx+1)}else{finish()}
+  },380);
+}
+function go(n){
+  var w=$("qwrap");
+  w.classList.add("out");
+  setTimeout(function(){
+    idx=n;renderQ();
+    w.classList.remove("out");
+    w.style.animation="none";void w.offsetWidth;w.style.animation="fadeUp .35s ease both";
+  },280);
+}
+$("btn-prev").onclick=function(){if(idx>0)go(idx-1)};
+$("btn-start").onclick=function(){idx=0;renderQ();show("scr-quiz")};
+$("btn-again").onclick=function(){
+  answers=new Array(QUESTIONS.length).fill(-1);idx=0;renderQ();show("scr-quiz");
+};
+
+function finish(){
+  var sum=[0,0,0,0,0], max=[0,0,0,0,0], total=0;
+  var maxPath=0, minPath=0;
+  QUESTIONS.forEach(function(Q,i){
+    var mv=0, mn=9;
+    Q.o.forEach(function(o){
+      max[o.d]+=o.v;
+      if(o.v>mv)mv=o.v; if(o.v<mn)mn=o.v;
+    });
+    maxPath+=mv; minPath+=mn;
+    if(answers[i]>=0){
+      var o=Q.o[answers[i]];sum[o.d]+=o.v;total+=o.v;
+    }
+  });
+  /* 称号:原始分最高者——专精画像稳定测出对应称号,随缘作答的人自然分散 */
+  /* 平手时比“强答案”数量(4分多>3分多>2分>1分),避免固定优先序造成称号偏科 */
+  function prof(d){
+    var c=[0,0,0,0];
+    QUESTIONS.forEach(function(Q,i){
+      if(answers[i]>=0){var o=Q.o[answers[i]];if(o.d===d)c[4-o.v]++;}
+    });
+    return c;
+  }
+  var prio=[4,0,3,1,2], best=prio[0], bestProf=prof(best);
+  prio.forEach(function(d){
+    var p=prof(d);
+    if(sum[d]>sum[best]||(sum[d]===sum[best]&&p<bestProf)){best=d;bestProf=p;}
+  });
+  /* 条形图:30票在五维中的占比(永不超100%,专精的人优势一目了然) */
+  var st=sum[0]+sum[1]+sum[2]+sum[3]+sum[4];
+  var pct=st?sum.map(function(s){return s/st}):[0,0,0,0,0];
+  void max;
+  /* 上限指数:单次作答得分在[最低路径,最高路径]内归一,映射到 42~100,趣味向 */
+  var score=Math.round(42+0.58*((total-minPath)/(maxPath-minPath)*100));
+  showResult(score,best,pct);
+}
+function showResult(score,best,pct,instant){
+  var R=RESULTS[best];
+  var band=BANDS.find(function(b){return score>=b[0]})[1];
+  $("band").textContent=band;
+  $("rtitle").textContent="「"+R.title+"」";
+  $("rpersona").textContent=R.persona;
+  $("rprophecy").textContent=R.prophecy;
+  $("rnote").textContent="低调提醒:"+R.note;
+  $("chips").innerHTML=R.fields.map(function(f){return '<span class="chip">'+f+"</span>"}).join("");
+  $("tips").innerHTML=R.tips.map(function(t){return "<li>"+t+"</li>"}).join("");
+  $("bars").innerHTML=pct.map(function(p,d){
+    return '<div class="brow"><div class="bname">'+DIMS[d].n+"<span>"+DIMS[d].s+
+      '</span></div><div class="btrack"><span class="bfill" data-w="'+Math.round(p*100)+
+      '"></span></div><div class="bval">'+Math.round(p*100)+"%</div></div>";
+  }).join("");
+  $("shareline").innerHTML="我测出 "+score+" 分,<b>「"+R.title+"」</b>!30道题测测你的→";
+  show("scr-result");
+  /* 数字滚动 + 进度条动画 */
+  var el=$("score"),t0=null,dur=instant?0:1200;
+  if(instant){el.textContent=score;fillBars();return}
+  requestAnimationFrame(function step(ts){
+    if(!t0)t0=ts;
+    var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(score*e);
+    if(p<1)requestAnimationFrame(step);else fillBars();
+  });
+  function fillBars(){
+    document.querySelectorAll(".bfill").forEach(function(b){
+      requestAnimationFrame(function(){b.style.width=b.dataset.w+"%"});
+    });
+  }
+}
+
+/* 调试入口:#result=满分预览 / #min=低分预览(仅本机测试用) */
+if(location.hash.indexOf("result")>-1||location.hash.indexOf("min")>-1){
+  var low=location.hash.indexOf("min")>-1;
+  answers=QUESTIONS.map(function(Q){
+    var bi=0;Q.o.forEach(function(o,k){if((low?o.v<Q.o[bi].v:o.v>Q.o[bi].v))bi=k});
+    return bi;
+  });
+  idx=QUESTIONS.length-1;
+  /* 调试预览直接瞬时出结果,不做数字滚动 */
+  var _sr=showResult;showResult=function(s,b,p){_sr(s,b,p,true)};
+  finish();
+}
+</script>
+</body>
+</html>
